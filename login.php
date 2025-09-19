@@ -16,82 +16,150 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($user) {
         $_SESSION['usuario'] = $user['nombre'];
-        header('Location: mvc-app/index.php?action=index'); // ✅ va al controlador
+        header('Location: mvc-app/index.php?action=index');
         exit;
     } else {
-        echo '<p style="color:red;">Usuario no encontrado.</p>';
+        $error = "Usuario no encontrado.";
     }
 }
 ?>
-<form method="POST" action="login.php" aria-label="Formulario de login">
-  <label for="nombre">Nombre</label>
-  <input id="nombre" name="nombre" required>
-  <button type="submit">Entrar</button>
 
-
-  <a href="mvc-app/index.php?action=create" class="btn-secondary">Registrarse</a>
-
-
-  <a href="index.html" class="btn-secondary">Volver al inicio</a>
-</form>
-
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - Nexus Control</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-  body {
-    font-family: 'Inter', sans-serif;
-    background: #f0f2f5;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    margin: 0;
-  }
-  form {
-    background: #fff;
-    padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-    width: 300px;
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-  }
-  label {
-    margin-bottom: 10px;
-    color: #555;
-  }
-  input {
-    padding: 8px;
-    margin-bottom: 15px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-  }
-  button, .btn-secondary {
-    background-color: #007BFF;
-    color: white;
-    border: none;
-    padding: 10px;
-    border-radius: 4px;
-    cursor: pointer;
-    text-align: center;
-    margin-bottom: 10px;
-    text-decoration: none;
-    display: block;
-  }
-  button:hover, .btn-secondary:hover {
-    background-color: #0056b3;
-  }
-  form[aria-label="Formulario de login"] {
-    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-    transition: box-shadow 0.3s ease;
-  }
-  form[aria-label="Formulario de login"]:hover {
-    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
-  }
-  p {
-    text-align: center;
-  }
-  p[style*="color:red;"] {
-    color: red;
-    margin-top: 10px;
-  }
+body {
+  font-family: 'Orbitron', sans-serif;
+  background: linear-gradient(135deg, #f5f5f5, #e6e0d4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.login-container {
+  background: #fff8f0;
+  border: 2px solid #d4af37;
+  padding: 3rem 2.5rem;
+  border-radius: 16px;
+  box-shadow: 0 6px 25px rgba(212,175,55,0.3);
+  width: 380px;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.login-container:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 35px rgba(212,175,55,0.5);
+}
+
+.login-container h2 {
+  color: #b8860b;
+  margin-bottom: 2rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-bottom: 2px solid rgba(212,175,55,0.3);
+  padding-bottom: 10px;
+}
+
+.login-container form {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.login-container label {
+  margin-bottom: 0.5rem;
+  text-align: left;
+  color: #8b7500;
+  font-weight: 600;
+}
+
+.login-container input {
+  padding: 0.8rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid #d4af37;
+  border-radius: 8px;
+  background: #fff8f0;
+  color: #333;
+  font-size: 1rem;
+  transition: 0.3s ease;
+}
+
+.login-container input:focus {
+  border-color: #b8860b;
+  box-shadow: 0 0 10px rgba(212,175,55,0.4);
+  outline: none;
+}
+
+.btn {
+  background: #d4af37;
+  color: #fff;
+  padding: 0.9rem;
+  border: none;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  margin-bottom: 1rem;
+  transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.btn:hover {
+  background: #b8860b;
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(212,175,55,0.5);
+}
+
+.btn-secondary {
+  background: #fff8f0;
+  color: #d4af37;
+  border: 2px solid #d4af37;
+  border-radius: 50px;
+  padding: 0.8rem;
+  text-decoration: none;
+  font-weight: 600;
+  margin-bottom: 0.8rem;
+  display: block;
+  transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+  background: #d4af37;
+  color: #fff;
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(212,175,55,0.5);
+}
+
+.error {
+  color: #ff4c4c;
+  margin-bottom: 1rem;
+  font-weight: bold;
+}
 </style>
+</head>
+<body>
+  <div class="login-container">
+    <h2>Iniciar sesión</h2>
+
+    <?php if (!empty($error)) : ?>
+      <p class="error"><?= $error ?></p>
+    <?php endif; ?>
+
+    <form method="POST" action="login.php" aria-label="Formulario de login">
+      <label for="nombre">Nombre</label>
+      <input id="nombre" name="nombre" placeholder="Ingrese su nombre" required>
+
+      <button type="submit" class="btn">Entrar</button>
+    </form>
+
+    <a href="<?= BASE_URL ?>index.php?action=create" class="btn-secondary">Registrarse</a>
+    <a href="<?= BASE_URL ?>index.php?action=index" class="btn-secondary">⬅ Volver al Panel Principal</a>
+  </div>
+</body>
+</html>

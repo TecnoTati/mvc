@@ -1,42 +1,216 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Inicio - MVC App</title>
-  <link rel="stylesheet" href="styles.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> MVC</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Roboto', sans-serif;
+    background: #f7f6f3;
+    color: #333;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  header {
+    background: #ffffff;
+    padding: 1.2rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 25px rgba(0,0,0,0.08);
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #bfa063;
+    letter-spacing: 1px;
+  }
+
+  nav a {
+    margin-left: 2rem;
+    text-decoration: none;
+    color: #555;
+    font-weight: 500;
+    transition: all 0.3s ease;
+  }
+
+  nav a:hover {
+    color: #bfa063;
+  }
+
+  .hero {
+    text-align: center;
+    padding: 5rem 2rem 3rem;
+  }
+
+  .hero h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    color: #8a6b4f;
+    margin-bottom: 1rem;
+  }
+
+  .hero p {
+    font-size: 1.1rem;
+    color: #555;
+    line-height: 1.7;
+    max-width: 700px;
+    margin: 0 auto 2rem auto;
+  }
+
+  .btn {
+    background: #bfa063;
+    color: #fff;
+    padding: 0.9rem 2.5rem;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: 0 6px 20px rgba(191,160,99,0.3);
+    transition: all 0.3s ease;
+  }
+
+  .btn:hover {
+    background: #a88e5d;
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(168,142,93,0.4);
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem;
+    padding: 3rem 3rem 5rem;
+  }
+
+  .card {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 2rem;
+    box-shadow: 0 6px 25px rgba(0,0,0,0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: center;
+  }
+
+  .card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+  }
+
+  .card h3 {
+    font-family: 'Playfair Display', serif;
+    color: #8a6b4f;
+    margin-bottom: 1rem;
+    font-size: 1.6rem;
+  }
+
+  .card p {
+    color: #666;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+
+  .card .info {
+    background: #f0e8dc;
+    padding: 8px 14px;
+    border-radius: 12px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: #8a6b4f;
+    display: inline-block;
+  }
+
+  footer {
+    text-align: center;
+    padding: 1.8rem;
+    font-size: 0.9rem;
+    color: #777;
+    border-top: 1px solid #e0e0e0;
+    background: #fafafa;
+  }
+
+  @media (max-width: 768px) {
+    .hero h2 {
+      font-size: 2rem;
+    }
+  }
+</style>
 </head>
 <body>
-  <header>
-    <nav class="navbar">
-      <h2 class="logo">MVC App</h2>
-      <ul class="nav-links">
-      <li><a href="index.php?action=create">Registro</a></li>
-      <li><a href="index.php?action=index">Usuarios</a></li>
-      <li><a href="login.php">Login</a></li>
-    </ul>
-    </nav>
-  </header>
 
-  <section class="hero">
-    <div class="hero-content">
-      <h1 class="gradient-text">Bienvenido a MVC App</h1>
-      <p>Gestión de usuarios con HTML5, CSS, PHP y MySQL usando MVC.</p>
-      <a href="mvc-app/index.php?action=index" class="cta-btn">Explorar ahora</a>
-    </div>
-    <div class="hero-image">
-      <!-- SVG abstracto -->
-      <svg width="300" height="300" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-        <path fill="#4F46E5" d="M44.8,-61.3C59.5,-55.7,74.5,-46.3,77.7,-33.4C80.9,-20.5,72.3,-4.1,65.8,11.9C59.3,27.8,54.9,43.2,44.2,54.8C33.4,66.4,16.7,74.1,1.2,72.5C-14.2,71,-28.5,60.2,-42.4,48.3C-56.3,36.4,-69.9,23.4,-71.4,8.5C-72.9,-6.5,-62.3,-23.3,-50.2,-35.8C-38,-48.2,-24.3,-56.3,-9.6,-61.9C5.1,-67.5,20.5,-70.6,44.8,-61.3Z" transform="translate(100 100)" />
-      </svg>
-    </div>
-  </section>
+<header>
+  <h1> MVC</h1>
+  <nav>
+    <a href="index.php?action=create">Registrar</a>
+    <a href="index.php?action=index">Lista</a>
+    <a href="login.php">Iniciar sesión</a>
+  </nav>
+</header>
 
-  <footer>
-    <p>&copy; 2025 MVC App - Todos los derechos reservados.</p>
-  </footer>
+<section class="hero">
+  <h2>Bienvenido a tu Panel de Control</h2>
+  <p>
+    Administra y gestiona los usuarios de tu aplicación MVC con un diseño elegante, claro y funcional. 
+    Todo está pensado para ofrecer la mejor experiencia de gestión.
+  </p>
+  <a href="index.php?action=index" class="btn">Ver Usuarios</a>
+</section>
+
+<section class="cards">
+  <div class="card">
+    <h3>Usuarios Activos</h3>
+    <p>Muestra la lista completa de los usuarios registrados actualmente.</p>
+    <div class="info">12 usuarios activos</div>
+  </div>
+
+  <div class="card">
+    <h3>Registros Recientes</h3>
+    <p>Visualiza los últimos usuarios que se han registrado y su información básica.</p>
+    <div class="info">3 registros nuevos hoy</div>
+  </div>
+
+  <div class="card">
+    <h3>Alertas</h3>
+    <p>Recibe notificaciones sobre eventos importantes relacionados con los usuarios.</p>
+    <div class="info">1 alerta pendiente</div>
+  </div>
+
+  <div class="card">
+    <h3>Estadísticas</h3>
+    <p>Consulta gráficos y datos sobre la actividad y distribución de tus usuarios.</p>
+    <div class="info">Usuarios por grupo: 4 / 8 / 12</div>
+  </div>
+
+  <div class="card">
+    <h3>Soporte</h3>
+    <p>Accede a asistencia y documentación para gestionar tu panel de forma eficiente.</p>
+    <div class="info">2 tickets abiertos</div>
+  </div>
+</section>
+
+<footer>
+  &copy; 2025 Mi Gestión de Usuarios - MVC. Todos los derechos reservados.
+</footer>
+
 </body>
 </html>

@@ -1,4 +1,4 @@
-/* Fuente global */
+/* ===== Reset & Fuente ===== */
 * {
   margin: 0;
   padding: 0;
@@ -7,14 +7,16 @@
 }
 
 body {
-  background: #f9fafb;
-  color: #1f2937;
+  background: #0d1117; /* negro profundo */
+  color: #e5e7eb; /* gris claro */
   line-height: 1.6;
 }
 
+/* ===== Header ===== */
 header {
-  background: #111827;
+  background: #161b22;
   padding: 1rem 2rem;
+  border-bottom: 1px solid #21262d;
 }
 
 .navbar {
@@ -24,9 +26,11 @@ header {
 }
 
 .logo {
-  color: #fff;
+  color: #58a6ff;
   font-weight: 800;
-  font-size: 1.5rem;
+  font-size: 1.6rem;
+  letter-spacing: -0.5px;
+  text-shadow: 0 0 6px rgba(88, 166, 255, 0.6);
 }
 
 .nav-links {
@@ -37,77 +41,126 @@ header {
 
 .nav-links a {
   text-decoration: none;
-  color: #d1d5db;
+  color: #c9d1d9;
   font-weight: 600;
-  transition: color 0.3s;
+  transition: color 0.3s, text-shadow 0.3s;
 }
 
 .nav-links a:hover {
-  color: #fff;
+  color: #58a6ff;
+  text-shadow: 0 0 6px rgba(88, 166, 255, 0.7);
 }
 
+/* ===== Hero ===== */
 .hero {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 4rem 2rem;
+  padding: 5rem 2rem;
   flex-wrap: wrap;
+  background: radial-gradient(circle at top left, #0d1117, #161b22);
 }
 
 .hero-content {
-  max-width: 500px;
+  max-width: 520px;
+  animation: fadeInUp 0.8s ease-in-out;
 }
 
-.card {
-  background: linear-gradient(to right, #4facfe, #00f2fe);
-  -webkit-background-clip: text; 
-  background-clip: text;         
-  -webkit-text-fill-color: transparent;
+.hero h1 {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 1rem;
+  text-shadow: 0 0 12px rgba(139, 92, 246, 0.7);
 }
-
 
 .hero p {
   margin: 1rem 0;
-  font-size: 1.1rem;
-  color: #4b5563;
+  font-size: 1.15rem;
+  color: #9ca3af;
 }
 
+.gradient-text {
+  background: linear-gradient(90deg, #58a6ff, #8b5cf6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ===== Botón CTA ===== */
 .cta-btn {
   display: inline-block;
-  padding: 0.75rem 1.5rem;
-  background: linear-gradient(90deg, #6366f1, #8b5cf6);
+  padding: 0.85rem 1.8rem;
+  background: linear-gradient(90deg, #58a6ff, #8b5cf6);
   color: #fff;
-  border-radius: 9999px;
+  border-radius: 10px;
   text-decoration: none;
   font-weight: 600;
-  transition: opacity 0.3s;
+  transition: transform 0.3s, box-shadow 0.3s;
+  box-shadow: 0 0 12px rgba(88, 166, 255, 0.5);
 }
 
 .cta-btn:hover {
-  opacity: 0.85;
+  transform: scale(1.05);
+  box-shadow: 0 0 18px rgba(139, 92, 246, 0.7);
 }
 
+/* ===== SVG Hero ===== */
 .hero-image svg {
   max-width: 100%;
   height: auto;
+  filter: drop-shadow(0 0 12px rgba(88, 166, 255, 0.6));
+  animation: float 3s ease-in-out infinite;
 }
 
+/* ===== Footer ===== */
 footer {
   text-align: center;
   padding: 1.5rem;
-  background: #111827;
-  color: #9ca3af;
+  background: #161b22;
+  color: #8b949e;
   margin-top: 2rem;
+  font-size: 0.9rem;
+  border-top: 1px solid #21262d;
 }
 
-/* Responsive */
+/* ===== Animaciones ===== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* ===== Responsive ===== */
 @media (max-width: 768px) {
   .hero {
     flex-direction: column;
     text-align: center;
+    padding: 3rem 1.5rem;
+  }
+
+  .hero h1 {
+    font-size: 2.2rem;
   }
 
   .hero-content {
     margin-bottom: 2rem;
+  }
+
+  .nav-links {
+    gap: 1rem;
   }
 }

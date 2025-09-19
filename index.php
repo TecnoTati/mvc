@@ -1,9 +1,11 @@
 <?php
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
 
-define("BASE_URL", "http://localhost:3000/mvc_project/");
-
+define("BASE_URL", "http://localhost:3307/mvc_project/");
 session_start();
 require_once 'controller/usuarioController.php';
+
 
 $action = $_GET['action'] ?? 'index';
 $controller = new UsuarioController();
